@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: rastro
+  ai:
+    mcp:
+      server:
+        name: rastro
+        version: 1.0.0
+        type: SYNC
+        protocol: STREAMABLE
+        instructions: >
+          Rastro: ferramentas para explicar a um creator (afiliado) por que a comissão de uma venda está
+          em determinada situação. Os creators são identificados por um código (ex.: ANA) e os pedidos
+          por um código como RS-1043. Regra principal: só afirme o que as ferramentas comprovaram, citando a
+          evidência (datas e registros). Se a venda não aparece em vendasDoCreator ou se rastrearComissao
+          vier com comprovado = false, não chute um motivo: use abrirDossie e diga ao creator que o caso
+          foi encaminhado. As ferramentas são somente leitura: não prometa estorno, saque ou mudança de
+          comissão. Valores em reais (BRL), horários de Brasília. Todos os dados são fictícios.
+
+rastro:
+  # "Agora" fixo para que os casos de demonstração (dados fictícios) deem sempre o mesmo resultado.
+  # Apague a linha para usar o relógio real.
+  agora: 2026-11-29T15:00:00Z
